@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Skill Showcase</title>
+<style>
+/* ===== CSS Custom Properties ===== */
+:root {
+  --bg: #0d1117;
+  --bg-secondary: #161b22;
+  --card-bg: #1c2333;
+  --card-hover: #21283a;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --accent: #58a6ff;
+  --accent-hover: #79c0ff;
+  --tag-bg: #1a2a3a;
+  --tag-text: #58a6ff;
+  --badge-ecc: #238636;
+  --badge-ecc-bg: #1a3a1a;
+  --badge-community: #1f6feb;
+  --badge-community-bg: #1a2a4a;
+  --badge-superpowers: #8b5cf6;
+  --badge-superpowers-bg: #2a1a4a;
+  --badge-unknown: #6e7681;
+  --badge-unknown-bg: #2a2a2a;
+  --shadow: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-hover: 0 8px 24px rgba(0,0,0,0.5);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.2s ease;
+  --font-mono: 'SF Mono', 'Cascadia Code', 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-secondary: #f6f8fa;
+  --card-bg: #ffffff;
+  --card-hover: #f3f4f6;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --text-secondary: #656d76;
+  --text-muted: #8c959f;
+  --accent: #0969da;
+  --accent-hover: #0550ae;
+  --tag-bg: #ddf4ff;
+  --tag-text: #0969da;
+  --badge-ecc: #1a7f37;
+  --badge-ecc-bg: #dafbe1;
+  --badge-community: #0969da;
+  --badge-community-bg: #ddf4ff;
+  --badge-superpowers: #8250df;
+  --badge-superpowers-bg: #fbefff;
+  --badge-unknown: #656d76;
+  --badge-unknown-bg: #f3f4f6;
+  --shadow: 0 1px 4px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+
+/* ===== Header ===== */
+.header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-left h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-left h1 .icon { font-size: 1.4em; }
+
+.header-left p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-top: 2px;
+}
+
+/* Stats row */
+.stats-bar {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+  min-width: 60px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all var(--transition);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-toggle:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+}
+
+/* ===== Controls ===== */
+.controls {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 240px;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  transition: all var(--transition);
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+}
+
+.search-box .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.filter-select {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all var(--transition);
+  outline: none;
+  min-width: 140px;
+}
+
+.filter-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+}
+
+/* ===== Tabs ===== */
+.tabs {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  transition: border-color var(--transition);
+}
+
+.tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+}
+
+.tab:hover { color: var(--text); }
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab .count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* ===== Main Content ===== */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+
+/* Card Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+/* Skill Card */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: all var(--transition);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: var(--font-mono);
+  color: var(--text);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.card-badges {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.badge-ecc { background: var(--badge-ecc-bg); color: var(--badge-ecc); }
+.badge-community { background: var(--badge-community-bg); color: var(--badge-community); }
+.badge-superpowers { background: var(--badge-superpowers-bg); color: var(--badge-superpowers); }
+.badge-unknown { background: var(--badge-unknown-bg); color: var(--badge-unknown); }
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.category-tag {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-weight: 500;
+}
+
+.tools-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tool-tag {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.subskills-badge {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Category Section (tab view) */
+.category-section {
+  margin-bottom: 32px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.category-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.category-header .cat-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* MCP Section */
+.mcp-section { display: none; }
+
+.mcp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 16px;
+}
+
+.mcp-block {
+  margin-bottom: 32px;
+}
+
+.mcp-block h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.active { background: #3fb950; box-shadow: 0 0 6px #3fb950; }
+.status-dot.available { background: var(--text-muted); }
+
+.mcp-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: all var(--transition);
+}
+
+.mcp-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.mcp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.mcp-card-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: var(--font-mono);
+}
+
+.mcp-card-type {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.mcp-card-detail {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+
+.mcp-card-marketplace {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Statistics Tab */
+.stats-section { display: none; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.stats-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.stats-card h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stats-list { display: flex; flex-direction: column; gap: 8px; }
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-row:last-child { border-bottom: none; }
+
+.stats-row-name {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.stats-row-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.stats-bar-chart {
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.stats-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state .empty-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+}
+
+/* ===== Loading State ===== */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== Footer ===== */
+.footer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .header { padding: 16px; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .controls { padding: 12px 16px; flex-direction: column; }
+  .search-box { min-width: 100%; }
+  .filter-select { width: 100%; }
+  .tabs { padding: 0 16px; overflow-x: auto; }
+  .main { padding: 16px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .mcp-grid { grid-template-columns: 1fr; }
+  .stats-bar { gap: 16px; }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <h1><span class="icon">&#x1f9e0;</span>Claude Code Skill Showcase</h1>
+      <p>技能面板 &mdash; 所有可用技能与 MCP 配置一览</p>
+    </div>
+    <div class="stats-bar" id="statsBar"></div>
+    <button class="theme-toggle" id="themeToggle" title="切换主题 (Toggle theme)">
+      <span class="theme-icon-dark">&#x1f319;</span>
+      <span class="theme-icon-light">&#x2600;&#xfe0f;</span>
+      <span id="themeLabel">Dark</span>
+    </button>
+  </div>
+</header>
+
+<!-- Search & Filter -->
+<div class="controls">
+  <div class="search-box">
+    <span class="search-icon">&#x1f50d;</span>
+    <input type="text" id="searchInput" placeholder="搜索技能名称或描述... (Esc 清除)" autocomplete="off">
+  </div>
+  <select class="filter-select" id="categoryFilter">
+    <option value="">所有分类</option>
+  </select>
+  <select class="filter-select" id="originFilter">
+    <option value="">所有来源</option>
+  </select>
+</div>
+
+<!-- Tabs -->
+<nav class="tabs">
+  <button class="tab active" data-tab="all">全部技能 <span class="count" id="allCount"></span></button>
+  <button class="tab" data-tab="category">按分类浏览</button>
+  <button class="tab" data-tab="mcp">MCP 服务器 <span class="count" id="mcpCount"></span></button>
+  <button class="tab" data-tab="stats">统计概览</button>
+</nav>
+
+<!-- Main Content -->
+<main class="main">
+  <!-- All Skills / Category Grid -->
+  <div class="card-grid" id="cardGrid"></div>
+
+  <!-- Category Grouped View -->
+  <div id="categoryView" style="display:none;"></div>
+
+  <!-- MCP Section -->
+  <div class="mcp-section" id="mcpSection"></div>
+
+  <!-- Statistics Section -->
+  <div class="stats-section" id="statsSection"></div>
+
+  <!-- Loading -->
+  <div class="loading" id="loadingState"><div class="spinner"></div></div>
+
+  <!-- Empty -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="empty-icon">&#x1f50e;</div>
+    <h3>没有匹配的技能</h3>
+    <p>尝试调整搜索词或筛选条件</p>
+  </div>
+
+  <!-- Error -->
+  <div class="empty-state" id="errorState" style="display:none;">
+    <div class="empty-icon">&#x26a0;&#xfe0f;</div>
+    <h3>数据加载失败</h3>
+    <p id="errorMsg">请确保已运行 node scripts/extract.mjs 生成数据文件，然后使用 npx serve . 启动本地服务器。</p>
+  </div>
+</main>
+
+<footer class="footer" id="footer">
+  生成时间: <span id="genTime">--</span> &middot; Claude Code Skill Showcase
+</footer>
+
+<script>
+// ===== State =====
+let state = {
+  skills: [],
+  mcp: { active: [], available: [] },
+  stats: null,
+  activeTab: 'all',
+  searchQuery: '',
+  selectedCategory: '',
+  selectedOrigin: '',
+  theme: 'dark',
+  loading: true,
+  error: null
+};
+
+// ===== DOM Refs =====
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+const cardGrid = $('#cardGrid');
+const categoryView = $('#categoryView');
+const mcpSection = $('#mcpSection');
+const statsSection = $('#statsSection');
+const loadingState = $('#loadingState');
+const emptyState = $('#emptyState');
+const errorState = $('#errorState');
+const searchInput = $('#searchInput');
+const categoryFilter = $('#categoryFilter');
+const originFilter = $('#originFilter');
+const themeToggle = $('#themeToggle');
+const themeLabel = $('#themeLabel');
+
+// ===== Data Loading =====
+async function loadData() {
+  try {
+    const [skillsRes, mcpRes, statsRes] = await Promise.all([
+      fetch('data/skills.json'),
+      fetch('data/mcp-servers.json'),
+      fetch('data/stats.json')
+    ]);
+    if (!skillsRes.ok || !mcpRes.ok || !statsRes.ok) throw new Error('HTTP error');
+    state.skills = await skillsRes.json();
+    state.mcp = await mcpRes.json();
+    state.stats = await statsRes.json();
+    state.loading = false;
+    init();
+  } catch (err) {
+    state.loading = false;
+    state.error = err.message;
+    showError();
+  }
+}
+
+function showError() {
+  loadingState.style.display = 'none';
+  errorState.style.display = 'block';
+  cardGrid.style.display = 'none';
+}
+
+// ===== Init =====
+function init() {
+  loadingState.style.display = 'none';
+  populateFilters();
+  updateStatsBar();
+  updateTabCounts();
+  applyAll();
+  $('#genTime').textContent = state.stats?.generatedAt
+    ? new Date(state.stats.generatedAt).toLocaleString('zh-CN')
+    : '--';
+}
+
+// ===== Filters =====
+function populateFilters() {
+  const categories = [...new Set(state.skills.map(s => s.category))].sort();
+  const origins = [...new Set(state.skills.map(s => s.origin))].sort();
+
+  categoryFilter.innerHTML = '<option value="">所有分类</option>' +
+    categories.map(c => `<option value="${c}">${c}</option>`).join('');
+
+  originFilter.innerHTML = '<option value="">所有来源</option>' +
+    origins.map(o => `<option value="${o}">${o}</option>`).join('');
+}
+
+function getFilteredSkills() {
+  let skills = state.skills;
+  const q = state.searchQuery.toLowerCase().trim();
+  if (q) {
+    skills = skills.filter(s =>
+      s.name.toLowerCase().includes(q) ||
+      s.description.toLowerCase().includes(q) ||
+      s.category.toLowerCase().includes(q)
+    );
+  }
+  if (state.selectedCategory) {
+    skills = skills.filter(s => s.category === state.selectedCategory);
+  }
+  if (state.selectedOrigin) {
+    skills = skills.filter(s => s.origin === state.selectedOrigin);
+  }
+  return skills;
+}
+
+function updateTabCounts() {
+  $('#allCount').textContent = `(${state.skills.length})`;
+  const mcpTotal = state.mcp.active.length + state.mcp.available.length;
+  $('#mcpCount').textContent = `(${mcpTotal})`;
+}
+
+// ===== Debounce =====
+let debounceTimer;
+function debounce(fn, ms) {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(fn, ms);
+}
+
+// ===== Apply Filters =====
+function applyAll() {
+  const filtered = getFilteredSkills();
+
+  if (state.activeTab === 'all') {
+    renderCardGrid(filtered);
+  } else if (state.activeTab === 'category') {
+    renderCategoryView(filtered);
+  } else if (state.activeTab === 'mcp') {
+    renderMcpView();
+  } else if (state.activeTab === 'stats') {
+    renderStatsView();
+  }
+}
+
+// ===== Render: Card Grid =====
+function renderCardGrid(skills) {
+  hideAllViews();
+  cardGrid.style.display = 'grid';
+
+  if (skills.length === 0) {
+    cardGrid.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+  emptyState.style.display = 'none';
+
+  cardGrid.innerHTML = skills.map(s => `
+    <div class="card" tabindex="0" data-name="${esc(s.name)}">
+      <div class="card-header">
+        <span class="card-name">${esc(s.name)}</span>
+        <div class="card-badges">
+          <span class="badge badge-${s.origin}">${esc(s.origin)}</span>
+          ${s.hasExtras ? '<span class="badge badge-community">+assets</span>' : ''}
+        </div>
+      </div>
+      <div class="card-desc">${esc(s.description || 'No description')}</div>
+      <div class="card-footer">
+        <span class="category-tag">${esc(s.category)}</span>
+        <div class="tools-tags">
+          ${s.tools.map(t => `<span class="tool-tag">${esc(t)}</span>`).join('')}
+        </div>
+        ${s.subSkills.length > 0 ? `<span class="subskills-badge">+${s.subSkills.length} 子技能</span>` : ''}
+      </div>
+      ${s.subSkills.length > 0 ? `
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:4px;">
+          ${s.subSkills.map(sub => `<span style="font-size:0.72rem;color:var(--text-secondary);font-family:var(--font-mono);">${esc(sub.name)}</span>`).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+// ===== Render: Category View =====
+function renderCategoryView(skills) {
+  hideAllViews();
+  categoryView.style.display = 'block';
+
+  const grouped = {};
+  for (const s of skills) {
+    (grouped[s.category] ||= []).push(s);
+  }
+  const cats = Object.keys(grouped).sort();
+
+  if (cats.length === 0) {
+    emptyState.style.display = 'block';
+    return;
+  }
+  emptyState.style.display = 'none';
+
+  categoryView.innerHTML = cats.map(cat => `
+    <div class="category-section">
+      <div class="category-header">
+        <h2>${esc(cat)}</h2>
+        <span class="cat-count">${grouped[cat].length} 个技能</span>
+      </div>
+      <div class="card-grid" style="margin-top:8px;">
+        ${grouped[cat].map(s => `
+          <div class="card" tabindex="0">
+            <div class="card-header">
+              <span class="card-name">${esc(s.name)}</span>
+              <span class="badge badge-${s.origin}">${esc(s.origin)}</span>
+            </div>
+            <div class="card-desc">${esc(s.description || 'No description')}</div>
+            ${s.subSkills.length > 0 ? `<div class="subskills-badge">+${s.subSkills.length} 子技能</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== Render: MCP View =====
+function renderMcpView() {
+  hideAllViews();
+  mcpSection.style.display = 'block';
+  emptyState.style.display = 'none';
+
+  const { active, available } = state.mcp;
+
+  mcpSection.innerHTML = `
+    <div class="mcp-block">
+      <h2><span class="status-dot active"></span> 已激活的 MCP 服务器 (${active.length})</h2>
+      ${active.length === 0 ? '<p style="color:var(--text-muted);padding:16px;">没有已激活的 MCP 服务器</p>' : ''}
+      <div class="mcp-grid">
+        ${active.map(m => `
+          <div class="mcp-card">
+            <div class="mcp-card-header">
+              <span class="mcp-card-name">${esc(m.name)}</span>
+              <span class="mcp-card-type">${esc(m.type)}</span>
+            </div>
+            ${m.command ? `<div class="mcp-card-detail">${esc(m.command)} ${esc(m.args.join(' '))}</div>` : ''}
+            ${m.url ? `<div class="mcp-card-detail">${esc(m.url)}</div>` : ''}
+            <div class="mcp-card-marketplace">状态: 运行中</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="mcp-block">
+      <h2><span class="status-dot available"></span> 可用的 MCP 插件 (${available.length})</h2>
+      <div class="mcp-grid">
+        ${available.map(m => `
+          <div class="mcp-card">
+            <div class="mcp-card-header">
+              <span class="mcp-card-name">${esc(m.name)}</span>
+              <span class="mcp-card-type">${esc(m.type)}</span>
+            </div>
+            ${m.command ? `<div class="mcp-card-detail">${esc(m.command)} ${esc(m.args.join(' '))}</div>` : ''}
+            ${m.url ? `<div class="mcp-card-detail">${esc(m.url)}</div>` : ''}
+            <div class="mcp-card-marketplace">市场: ${esc(m.marketplace || 'unknown')} &middot; 未安装</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ===== Render: Stats View =====
+function renderStatsView() {
+  hideAllViews();
+  statsSection.style.display = 'block';
+  emptyState.style.display = 'none';
+
+  const s = state.stats;
+  if (!s) return;
+
+  const maxCat = Math.max(...Object.values(s.categories), 1);
+  const maxOrigin = Math.max(...Object.values(s.origins), 1);
+
+  statsSection.innerHTML = `
+    <div class="stats-grid">
+      <div class="stats-card">
+        <h3>概览</h3>
+        <div class="stats-list">
+          <div class="stats-row"><span class="stats-row-name">技能总数</span><span class="stats-row-value">${s.totalSkills}</span></div>
+          <div class="stats-row"><span class="stats-row-name">子技能总数</span><span class="stats-row-value">${s.totalSubSkills}</span></div>
+          <div class="stats-row"><span class="stats-row-name">有描述</span><span class="stats-row-value">${s.withDescriptions}</span></div>
+          <div class="stats-row"><span class="stats-row-name">来源类型</span><span class="stats-row-value">${Object.keys(s.origins).length}</span></div>
+          <div class="stats-row"><span class="stats-row-name">分类数</span><span class="stats-row-value">${Object.keys(s.categories).length}</span></div>
+        </div>
+      </div>
+      <div class="stats-card">
+        <h3>按来源</h3>
+        <div class="stats-list">
+          ${Object.entries(s.origins).sort((a,b) => b[1]-a[1]).map(([k,v]) => `
+            <div>
+              <div class="stats-row"><span class="stats-row-name">${esc(k)}</span><span class="stats-row-value">${v}</span></div>
+              <div class="stats-bar-chart"><div class="stats-bar-fill" style="width:${(v/maxOrigin*100).toFixed(0)}%"></div></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="stats-card">
+        <h3>按分类</h3>
+        <div class="stats-list">
+          ${Object.entries(s.categories).sort((a,b) => b[1]-a[1]).map(([k,v]) => `
+            <div>
+              <div class="stats-row"><span class="stats-row-name">${esc(k)}</span><span class="stats-row-value">${v}</span></div>
+              <div class="stats-bar-chart"><div class="stats-bar-fill" style="width:${(v/maxCat*100).toFixed(0)}%"></div></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="stats-card">
+        <h3>MCP 概览</h3>
+        <div class="stats-list">
+          <div class="stats-row"><span class="stats-row-name">已激活服务器</span><span class="stats-row-value">${state.mcp.active.length}</span></div>
+          <div class="stats-row"><span class="stats-row-name">可用插件</span><span class="stats-row-value">${state.mcp.available.length}</span></div>
+          ${state.mcp.active.map(m => `
+            <div class="stats-row"><span class="stats-row-name" style="font-family:var(--font-mono);">${esc(m.name)}</span><span class="stats-row-value">${esc(m.type)}</span></div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Animate bar chart fills
+  requestAnimationFrame(() => {
+    $$('.stats-bar-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0%';
+      requestAnimationFrame(() => { el.style.width = w; });
+    });
+  });
+}
+
+// ===== Helpers =====
+function hideAllViews() {
+  cardGrid.style.display = 'none';
+  categoryView.style.display = 'none';
+  mcpSection.style.display = 'none';
+  statsSection.style.display = 'none';
+  emptyState.style.display = 'none';
+  errorState.style.display = 'none';
+}
+
+function esc(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function updateStatsBar() {
+  const s = state.stats;
+  if (!s) return;
+  const totalSub = state.skills.reduce((sum, sk) => sum + sk.subSkills.length, 0);
+  $('#statsBar').innerHTML = `
+    <div class="stat-item"><div class="stat-value">${s.totalSkills}</div><div class="stat-label">技能</div></div>
+    <div class="stat-item"><div class="stat-value">${Object.keys(s.origins).length}</div><div class="stat-label">来源</div></div>
+    <div class="stat-item"><div class="stat-value">${Object.keys(s.categories).length}</div><div class="stat-label">分类</div></div>
+    <div class="stat-item"><div class="stat-value">${state.mcp.active.length + state.mcp.available.length}</div><div class="stat-label">MCP</div></div>
+  `;
+}
+
+// ===== Event Listeners =====
+searchInput.addEventListener('input', () => {
+  state.searchQuery = searchInput.value;
+  debounce(applyAll, 150);
+});
+
+categoryFilter.addEventListener('change', () => {
+  state.selectedCategory = categoryFilter.value;
+  applyAll();
+});
+
+originFilter.addEventListener('change', () => {
+  state.selectedOrigin = originFilter.value;
+  applyAll();
+});
+
+// Tabs
+$$('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    state.activeTab = tab.dataset.tab;
+    // Show/hide filters for non-skill tabs
+    const showFilters = state.activeTab === 'all' || state.activeTab === 'category';
+    searchInput.closest('.search-box').style.display = showFilters ? '' : 'none';
+    categoryFilter.style.display = showFilters ? '' : 'none';
+    originFilter.style.display = state.activeTab === 'all' ? '' : 'none';
+    applyAll();
+  });
+});
+
+// Theme Toggle
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  const isDark = state.theme === 'dark';
+  themeLabel.textContent = isDark ? 'Dark' : 'Light';
+  $('.theme-icon-dark').style.display = isDark ? '' : 'none';
+  $('.theme-icon-light').style.display = isDark ? 'none' : '';
+  localStorage.setItem('claude-skill-theme', state.theme);
+}
+
+themeToggle.addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+});
+
+// Init theme from localStorage or system preference
+const savedTheme = localStorage.getItem('claude-skill-theme');
+if (savedTheme) {
+  state.theme = savedTheme;
+} else if (window.matchMedia?.('(prefers-color-scheme: light)').matches) {
+  state.theme = 'light';
+}
+applyTheme();
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    searchInput.value = '';
+    state.searchQuery = '';
+    searchInput.focus();
+    applyAll();
+  }
+  if (e.key === '/' && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+
+// ===== Boot =====
+loadData();
+</script>
+</body>
+</html>

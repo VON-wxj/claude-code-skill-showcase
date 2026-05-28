@@ -1,0 +1,26 @@
+{
+  "totalSkills": 139,
+  "totalSubSkills": 14,
+  "origins": {
+    "ECC": 97,
+    "unknown": 35,
+    "community": 6,
+    "superpowers": 1
+  },
+  "categories": {
+    "Agent Engineering": 20,
+    "Testing & Quality": 24,
+    "Content & Media": 18,
+    "Language: Java/Kotlin": 9,
+    "Architecture & Patterns": 14,
+    "Dev Tools & CLI": 9,
+    "Language: JS/TS": 9,
+    "Other": 12,
+    "Enterprise & Business": 13,
+    "Language: Swift": 5,
+    "Language: Go/Rust/C++/Python/Perl": 5,
+    "Superpowers": 1
+  },
+  "withDescriptions": 139,
+  "generatedAt": "2026-05-28T03:45:20.941Z"
+}

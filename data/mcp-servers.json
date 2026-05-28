@@ -1,0 +1,209 @@
+{
+  "active": [
+    {
+      "name": "feishu",
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@larksuiteoapi/lark-mcp",
+        "mcp",
+        "-a",
+        "cli_aa9873ae05781bcb",
+        "-s",
+        "KaXEu8xEfWQR4NPppEbCTdEh1RtinsNk"
+      ],
+      "url": null,
+      "status": "active"
+    }
+  ],
+  "available": [
+    {
+      "name": "asana",
+      "type": "sse",
+      "command": null,
+      "args": [],
+      "url": "https://mcp.asana.com/sse",
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "context7",
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "discord",
+      "type": "stdio",
+      "command": "bun",
+      "args": [
+        "run",
+        "--cwd",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--shell=bun",
+        "--silent",
+        "start"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "fakechat",
+      "type": "stdio",
+      "command": "bun",
+      "args": [
+        "run",
+        "--cwd",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--shell=bun",
+        "--silent",
+        "start"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "firebase",
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "firebase-tools@latest",
+        "mcp"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "github",
+      "type": "http",
+      "command": null,
+      "args": [],
+      "url": "https://api.githubcopilot.com/mcp/",
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "gitlab",
+      "type": "http",
+      "command": null,
+      "args": [],
+      "url": "https://gitlab.com/api/v4/mcp",
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "greptile",
+      "type": "http",
+      "command": null,
+      "args": [],
+      "url": "https://api.greptile.com/mcp",
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "imessage",
+      "type": "stdio",
+      "command": "bun",
+      "args": [
+        "run",
+        "--cwd",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--shell=bun",
+        "--silent",
+        "start"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "laravel-boost",
+      "type": "stdio",
+      "command": "php",
+      "args": [
+        "artisan",
+        "boost:mcp"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "linear",
+      "type": "http",
+      "command": null,
+      "args": [],
+      "url": "https://mcp.linear.app/mcp",
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "playwright",
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "serena",
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "telegram",
+      "type": "stdio",
+      "command": "bun",
+      "args": [
+        "run",
+        "--cwd",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--shell=bun",
+        "--silent",
+        "start"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    },
+    {
+      "name": "terraform",
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "TFE_TOKEN=${TFE_TOKEN}",
+        "hashicorp/terraform-mcp-server:0.4.0"
+      ],
+      "url": null,
+      "marketplace": "claude-plugins-official",
+      "status": "available"
+    }
+  ]
+}
